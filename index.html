@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CookWithMe helps you find delicious recipes using the ingredients, time, and budget you have.">
+  <title>CookWithMe — What can you cook today?</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="CookWithMe home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>CookWithMe</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a class="active" href="#home">Home</a>
+        <a href="#find">Find recipes</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Your kitchen, made simple</p>
+        <h1>What can you<br><em>cook today?</em></h1>
+        <p class="hero-copy">Tell us what's in your kitchen. We'll find something delicious to make.</p>
+
+        <form class="search-panel" id="recipe-form">
+          <label for="ingredients">
+            <span>Ingredients you have</span>
+            <input id="ingredients" name="ingredients" type="text" placeholder="Chicken, rice, tomato..." autocomplete="off">
+          </label>
+          <div class="search-options">
+            <label>
+              <span>Time</span>
+              <select id="time" name="time">
+                <option value="20">20 minutes</option>
+                <option value="30" selected>30 minutes</option>
+                <option value="45">45 minutes</option>
+                <option value="60">1 hour</option>
+              </select>
+            </label>
+            <label>
+              <span>Budget</span>
+              <select id="budget" name="budget">
+                <option value="150">Rs. 150</option>
+                <option value="300" selected>Rs. 300</option>
+                <option value="500">Rs. 500</option>
+                <option value="1000">Rs. 1,000</option>
+              </select>
+            </label>
+            <button class="primary-button" type="submit">Find my recipe <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
+      <div class="hero-image" role="img" aria-label="A colorful table of fresh food"></div>
+    </section>
+
+    <section class="recipes-section" id="recipes">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Popular recipes</p>
+          <h2>A taste of what CookWithMe can suggest</h2>
+        </div>
+        <button class="text-button" id="surprise-button" type="button">Surprise me <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="recipe-grid" id="recipe-grid"></div>
+    </section>
+
+    <section class="finder-section" id="find">
+      <div>
+        <p class="eyebrow">Recipe finder</p>
+        <h2>Make the most of what's already at home.</h2>
+      </div>
+      <p id="finder-result">Choose your ingredients above and we'll match them with a recipe.</p>
+    </section>
+
+    <section class="about-section" id="about">
+      <p class="eyebrow">Simple, friendly, local</p>
+      <h2>Cook with confidence.</h2>
+      <p>Discover approachable recipes with estimated prices in Nepalese rupees.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">C</span><span>CookWithMe</span></a>
+    <p>Made for everyday cooking.</p>
+  </footer>
+
+  <dialog id="recipe-dialog">
+    <button class="dialog-close" type="button" aria-label="Close recipe">×</button>
+    <img id="dialog-image" src="" alt="">
+    <div class="dialog-content">
+      <p class="eyebrow" id="dialog-meta"></p>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description"></p>
+      <h3>Ingredients</h3>
+      <ul id="dialog-ingredients"></ul>
+      <h3>How to make it</h3>
+      <ol id="dialog-steps"></ol>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
